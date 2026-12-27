@@ -36,3 +36,12 @@ model.fit(
     epochs=5,
     validation_data=(x_test, y_test),
 )
+import numpy as np
+
+predictions = model.predict(x_test[:5])
+
+for i in range(5):
+    predicted_digit = np.argmax(predictions[i])
+
+    print("Predicted:", predicted_digit)
+    print("Actual:", y_test[i])
