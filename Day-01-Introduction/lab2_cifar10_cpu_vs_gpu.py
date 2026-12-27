@@ -46,3 +46,26 @@ model.fit(
 elapsed_seconds = round(time.time() - start_time)
 print("Seconds for one epoch:", elapsed_seconds)
 print("Visible TensorFlow devices:", tf.config.list_physical_devices())
+
+import numpy as np
+
+# Load test images and labels
+(_, _), (x_test, y_test) = tf.keras.datasets.cifar10.load_data()
+
+# Normalize test images
+x_test = x_test / 255.0
+
+# Predict first 5 images
+predictions = model.predict(x_test[:5])
+
+class_names = [
+    "airplane", "automobile", "bird", "cat", "deer",
+    "dog", "frog", "horse", "ship", "truck"
+]
+
+for i in range(5):
+    predicted_class = np.argmax(predictions[i])
+    actual_class = int(y_test[i][0])
+
+    print("Predicted:", class_names[predicted_class])
+    print("Actual:", class_names[actual_class])
